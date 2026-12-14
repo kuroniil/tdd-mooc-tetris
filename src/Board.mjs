@@ -26,6 +26,13 @@ export class Board {
   }
 
   toString() {
-    return this.boardString;
+    let boardString = "";
+    for (let i = 0; i < this.width; i++) {
+      for (let j = 0; j < this.height; j++) {
+        boardString += this.board[i][j];
+      }
+      boardString += "\n";
+    }
+    return boardString;
   }
 }
