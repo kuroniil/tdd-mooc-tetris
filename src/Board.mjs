@@ -38,13 +38,20 @@ export class Board {
 
   drop() {
     const xPos = this.middle();
-    this.blocks.push({ value: "X", x: xPos, y: 0 });
+    this.blocks.push({ value: "X", x: xPos, y: this.height - 1 });
     this.board[0][xPos] = "X";
   }
 
   tick() {
     this.moveBlocksDown();
+    this.updateBoard();
   }
 
-  moveBlocksDown() {}
+  moveBlocksDown() {
+    for (const block of this.blocks) {
+      block.y -= 1;
+    }
+  }
+
+  updateBoard() {}
 }
