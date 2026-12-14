@@ -30,4 +30,12 @@ export class Board {
     }
     return boardString;
   }
+
+  middle() {
+    return Math.round(this.width / 2) - 1;
+  }
+
+  drop() {
+    this.board[0][this.middle()] = "X";
+  }
 }
