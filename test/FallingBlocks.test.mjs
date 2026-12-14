@@ -28,9 +28,8 @@ describe("Falling blocks", () => {
          ...`
       );
     });
-  });
-  /*
-    test.skip("it moves down one row per tick", () => {
+
+    test("it moves down one row per tick", () => {
       board.tick();
 
       expect(board.toString()).to.equalShape(
@@ -47,7 +46,6 @@ describe("Falling blocks", () => {
       expect(after).to.equal(before);
     });
   });
-  */
 
   /*
   describe("When a block reaches the bottom", () => {
