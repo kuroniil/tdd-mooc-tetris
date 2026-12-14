@@ -38,7 +38,7 @@ export class Board {
 
   drop() {
     const xPos = this.middle();
-    this.blocks.push({ value: "X", x: xPos, y: this.height - 1 });
+    this.blocks.push({ value: "X", coords: [{ x: xPos, y: this.height - 1 }] });
     this.board[0][xPos] = "X";
   }
 
@@ -49,9 +49,16 @@ export class Board {
 
   moveBlocksDown() {
     for (const block of this.blocks) {
-      block.y -= 1;
+      for (const pos of block.coords) {
+        pos.y -= 1;
+      }
     }
   }
 
-  updateBoard() {}
+  updateBoard() {
+    for (const block of this.blocks) {
+      for (const pos of block.coords) {
+      }
+    }
+  }
 }
