@@ -5,9 +5,10 @@ export class Board {
   constructor(width, height) {
     this.width = width;
     this.height = height;
+    this.boardString = this.initializeBoard();
   }
 
-  toString() {
+  initializeBoard() {
     let boardString = "";
     for (let x = 0; x < this.width; x++) {
       for (let y = 0; y < this.height; y++) {
@@ -16,5 +17,9 @@ export class Board {
       boardString += "\n";
     }
     return boardString;
+  }
+
+  toString() {
+    return this.boardString;
   }
 }
