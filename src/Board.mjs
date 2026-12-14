@@ -6,6 +6,7 @@ export class Board {
     this.width = width;
     this.height = height;
     this.board = this.initializeBoard();
+    this.blocks = [];
   }
 
   initializeBoard() {
@@ -36,6 +37,14 @@ export class Board {
   }
 
   drop() {
-    this.board[0][this.middle()] = "X";
+    const xPos = this.middle();
+    this.blocks.push({ value: "X", x: xPos, y: 0 });
+    this.board[0][xPos] = "X";
   }
+
+  tick() {
+    this.moveBlocksDown();
+  }
+
+  moveBlocksDown() {}
 }
