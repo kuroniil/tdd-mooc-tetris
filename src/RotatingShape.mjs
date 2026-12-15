@@ -23,14 +23,15 @@ export class RotatingShape {
 
   toString() {
     let shapeString = "";
-    for (let i = 0; i < this.shape.length; i++) {
-      for (let j = 0; j < this.shape[0].length; j++) {
+    for (let i = 0; i < this.shape[0].length; i++) {
+      for (let j = 0; j < this.shape.length; j++) {
         shapeString += this.shape[i][j];
       }
       shapeString += "\n";
     }
     return shapeString;
   }
+
   rotateRight() {
     const newShape = [];
     for (let i = 0; i < this.shape[0].length; i++) {
