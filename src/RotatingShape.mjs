@@ -47,6 +47,7 @@ export class RotatingShape {
     }
     return RotatingShape.fromShape(newShape);
   }
+
   rotateLeft() {
     const newShape = [];
     for (let i = this.shape[0].length - 1; i >= 0; i--) {
