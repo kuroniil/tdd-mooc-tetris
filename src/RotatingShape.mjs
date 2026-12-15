@@ -45,7 +45,15 @@ export class RotatingShape {
       for (let j = this.shape.length - 1; j >= 0; j--) row.push(this.shape[j][i]);
       newShape.push(row);
     }
-    this.shape = newShape;
+    return RotatingShape.fromShape(newShape);
+  }
+  rotateLeft() {
+    const newShape = [];
+    for (let i = this.shape[0].length - 1; i >= 0; i--) {
+      const row = [];
+      for (let j = 0; j < this.shape.length; j++) row.push(this.shape[j][i]);
+      newShape.push(row);
+    }
     return RotatingShape.fromShape(newShape);
   }
 }
