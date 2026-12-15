@@ -1,6 +1,7 @@
 export class RotatingShape {
   constructor(string) {
     this.string = string.replaceAll(" ", "") + "\n";
+    this.shape = this.initializeShape();
   }
   initializeShape() {
     const shape = [];
@@ -11,6 +12,7 @@ export class RotatingShape {
         row = [];
       } else row.push(char);
     }
+    return shape;
   }
 
   static fromString(string) {
@@ -18,6 +20,7 @@ export class RotatingShape {
   }
 
   toString() {
+    console.log(this.shape);
     return this.string;
   }
 }
