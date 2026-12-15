@@ -53,8 +53,16 @@ export class Board {
 
   moveBlockDown() {
     for (const pos of this.fallingPiece.coords) {
-      const blocksUnderMap = this.blocks.map((block) => block.coords.map((pos) => pos)).flat();
-      if (pos.y === 0) {
+      let bottom = pos.y === 0;
+      if (!bottom) {
+        const blocksUnderMap = this.blocks.map((block) => block.coords.map((pos) => pos)).flat();
+        for (const block of blocksUnderMap) {
+          if (pos.x === block.x && pos.y - 1 === block.y) {
+            bottom = true;
+          }
+        }
+      }
+      if (bottom) {
         this.blocks.push({
           value: this.fallingPiece.value,
           coords: this.fallingPiece.coords,
