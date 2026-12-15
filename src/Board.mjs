@@ -7,6 +7,7 @@ export class Board {
     this.height = height;
     this.board = this.initializeBoard();
     this.blocks = [];
+    this.falling = false;
   }
 
   initializeBoard() {
@@ -41,6 +42,7 @@ export class Board {
     const xPos = this.middle();
     this.blocks.push({ value: "X", coords: [{ x: xPos, y: this.height - 1 }] });
     this.board[0][xPos] = "X";
+    this.falling = true;
   }
 
   tick() {
@@ -63,5 +65,9 @@ export class Board {
         this.board[this.height - 1 - pos.y][pos.x] = block.value;
       }
     }
+  }
+
+  hasFalling() {
+    return this.falling;
   }
 }
