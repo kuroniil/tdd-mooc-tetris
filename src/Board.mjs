@@ -48,11 +48,11 @@ export class Board {
   }
 
   tick() {
-    this.moveBlocksDown();
+    this.moveBlockDown();
     this.updateBoard();
   }
 
-  moveBlocksDown() {
+  moveBlockDown() {
     for (const block of this.blocks) {
       for (const pos of block.coords) {
         if (pos.y === 0) {
