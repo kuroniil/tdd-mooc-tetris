@@ -31,4 +31,14 @@ export class RotatingShape {
     }
     return shapeString;
   }
+  rotateRight() {
+    const newShape = [];
+    for (let i = 0; i < this.shape[0].length; i++) {
+      const row = [];
+      for (let j = this.shape.length - 1; j >= 0; j--) row.push(this.shape[j][i]);
+      newShape.push(row);
+    }
+    this.shape = newShape;
+    return this;
+  }
 }
