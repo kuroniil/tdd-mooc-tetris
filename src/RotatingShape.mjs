@@ -22,6 +22,13 @@ export class RotatingShape {
   }
 
   toString() {
-    return this.string;
+    let shapeString = "";
+    for (let i = 0; i < this.shape.length; i++) {
+      for (let j = 0; j < this.shape[0].length; j++) {
+        shapeString += this.shape[i][j];
+      }
+      shapeString += "\n";
+    }
+    return shapeString;
   }
 }
