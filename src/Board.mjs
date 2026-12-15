@@ -53,13 +53,11 @@ export class Board {
   }
 
   moveBlockDown() {
-    for (const block of this.blocks) {
-      for (const pos of this.fallingPiece.coords) {
-        if (pos.y === 0) {
-          this.falling = false;
-        } else {
-          pos.y -= 1;
-        }
+    for (const pos of this.fallingPiece.coords) {
+      if (pos.y === 0) {
+        this.falling = false;
+      } else {
+        pos.y -= 1;
       }
     }
   }
