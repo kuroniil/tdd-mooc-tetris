@@ -42,7 +42,6 @@ export class Board {
     if (this.falling) throw new Error("already falling");
     const xPos = this.middle();
     this.fallingPiece = { value: value, coords: [{ x: xPos, y: this.height - 1 }] };
-    this.blocks.push({ value: value, coords: [{ x: xPos, y: this.height - 1 }] });
     this.board[0][xPos] = value;
     this.falling = true;
   }
@@ -54,7 +53,12 @@ export class Board {
 
   moveBlockDown() {
     for (const pos of this.fallingPiece.coords) {
+      const blocksUnderMap = this.blocks.map((block) => block.coords.map((pos) => pos)).flat();
       if (pos.y === 0) {
+        this.blocks.push({
+          value: this.fallingPiece.value,
+          coords: this.fallingPiece.coords,
+        });
         this.falling = false;
       } else {
         pos.y -= 1;
