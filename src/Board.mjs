@@ -63,11 +63,9 @@ export class Board {
   }
 
   updateBoard() {
-    for (const block of this.blocks) {
-      for (const pos of this.fallingPiece.coords) {
-        this.board[this.height - 1 - (pos.y + 1)][pos.x] = ".";
-        this.board[this.height - 1 - pos.y][pos.x] = block.value;
-      }
+    for (const pos of this.fallingPiece.coords) {
+      this.board[this.height - 1 - (pos.y + 1)][pos.x] = ".";
+      this.board[this.height - 1 - pos.y][pos.x] = this.fallingPiece.value;
     }
   }
 
