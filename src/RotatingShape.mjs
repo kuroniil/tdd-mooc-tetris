@@ -17,6 +17,12 @@ export class RotatingShape {
     return shape;
   }
 
+  static fromShape(shape) {
+    const instance = Object.create(RotatingShape.prototype);
+    instance.shape = shape.map((row) => [...row]);
+    return instance;
+  }
+
   static fromString(string) {
     return new RotatingShape(string);
   }
@@ -40,6 +46,6 @@ export class RotatingShape {
       newShape.push(row);
     }
     this.shape = newShape;
-    return this;
+    return RotatingShape.fromShape(newShape);
   }
 }
