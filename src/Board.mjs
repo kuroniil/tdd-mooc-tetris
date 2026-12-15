@@ -7,6 +7,7 @@ export class Board {
     this.height = height;
     this.board = this.initializeBoard();
     this.blocks = [];
+    this.fallingPiece = {};
     this.falling = false;
   }
 
@@ -37,11 +38,12 @@ export class Board {
     return Math.round(this.width / 2) - 1;
   }
 
-  drop() {
-    if (this.blocks.length !== 0) throw new Error("already falling");
+  drop(value) {
+    if (this.falling) throw new Error("already falling");
     const xPos = this.middle();
-    this.blocks.push({ value: "X", coords: [{ x: xPos, y: this.height - 1 }] });
-    this.board[0][xPos] = "X";
+    this.fallingPiece = { value: value, coords: [{ x: xPos, y: this.height - 1 }] };
+    this.blocks.push({ value: value, coords: [{ x: xPos, y: this.height - 1 }] });
+    this.board[0][xPos] = value;
     this.falling = true;
   }
 
