@@ -1,15 +1,22 @@
 import { RotatingShape } from "./RotatingShape.mjs";
 
 export class Tetromino {
-  constructor(string, currentOrientation, orientations) {
+  constructor(string, currentOrientation, orientationCount) {
     let initialString = string.replaceAll(" ", "");
     this.string = initialString;
+    this.orientations = [];
     this.shape = this.initializeTetromino(initialString);
-    this.currentOrientation = (currentOrientation + orientations.length) % orientations.length;
-    this.orientations = orientations;
+    this.currentOrientation = (currentOrientation + orientationCount) % orientationCount;
+    this.orientationCount = orientationCount;
   }
   initializeTetromino(string) {
     const rotatingShape = RotatingShape.fromString(string);
+    this.orientations = [
+      rotatingShape.shape,
+      rotatingShape.rotateRight(),
+      rotatingShape.rotateRight().rotateRight(),
+      rotatingShape.rotateRight().rotateRight().rotateRight(),
+    ].slice(0, this.orientationCount);
     return rotatingShape.shape;
   }
 
