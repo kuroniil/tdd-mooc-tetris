@@ -24,13 +24,6 @@ export class Tetromino {
     return this.orientation().toString();
   }
 
-  static fromShape(shape, currentOrientation, orientationCount) {
-    const instance = Object.create(Tetromino.prototype);
-    instance.shape = shape.map((row) => [...row]);
-    const orientations = [];
-    instance.currentOrientation = currentOrientation;
-    return instance;
-  }
   orientation() {
     return this.orientations[this.currentOrientation];
   }
