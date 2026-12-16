@@ -2,9 +2,11 @@ export class Tetromino {
   constructor(string) {
     let initialString = string.replaceAll(" ", "") + "\n";
     this.string = initialString;
+    this.shape = this.initializeTetromino(initialString);
   }
   initializeTetromino(string) {
     const shape = [];
+    let row = [];
     for (const char of string) {
       if (char === "\n") {
         shape.push(row);
@@ -15,7 +17,14 @@ export class Tetromino {
   }
 
   toString() {
-    return this.string;
+    let shapeString = "";
+    for (let i = 0; i < this.shape[0].length; i++) {
+      for (let j = 0; j < this.shape.length; j++) {
+        shapeString += this.shape[i][j];
+      }
+      shapeString += "\n";
+    }
+    return shapeString;
   }
 
   static T_SHAPE = new Tetromino(
