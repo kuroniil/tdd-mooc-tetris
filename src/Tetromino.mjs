@@ -2,28 +2,21 @@ import { RotatingShape } from "./RotatingShape.mjs";
 
 export class Tetromino {
   constructor(string, currentOrientation, orientations) {
-    let initialString = string.replaceAll(" ", "") + "\n";
+    let initialString = string.replaceAll(" ", "");
     this.string = initialString;
     this.shape = this.initializeTetromino(initialString);
     this.currentOrientation = (currentOrientation + orientations.length) % orientations.length;
     this.orientations = orientations;
   }
   initializeTetromino(string) {
-    const shape = [];
-    let row = [];
-    for (const char of string) {
-      if (char === "\n") {
-        shape.push(row);
-        row = [];
-      } else row.push(char);
-    }
-    return shape;
+    const rotatingShape = RotatingShape.fromString(string);
+    return rotatingShape.shape;
   }
 
   toString() {
     let shapeString = "";
     for (let i = 0; i < this.shape[0].length; i++) {
-      for (let j = 0; j < this.shape.length; j++) {
+      for (let j = 0; j < this.shape[0].length; j++) {
         shapeString += this.shape[i][j];
       }
       shapeString += "\n";
