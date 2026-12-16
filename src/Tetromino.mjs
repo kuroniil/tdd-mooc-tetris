@@ -9,6 +9,16 @@ export class Tetromino {
     4
   );
 
+  static I_SHAPE = new Tetromino(
+    `.....
+     .....
+     IIII.
+     .....
+     .....`,
+    0,
+    2
+  );
+
   constructor(string, currentOrientation, orientationCount) {
     let initialString = string.replaceAll(" ", "");
     this.string = initialString;
@@ -43,14 +53,4 @@ export class Tetromino {
   rotateLeft() {
     return this.rotateRight().rotateRight().rotateRight();
   }
-
-  static I_SHAPE = new Tetromino(
-    `.....
-     .....
-     IIII.
-     .....
-     .....`,
-    0,
-    2
-  );
 }
