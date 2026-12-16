@@ -5,22 +5,23 @@ export class Tetromino {
     let initialString = string.replaceAll(" ", "");
     this.string = initialString;
     this.orientations = [];
-    this.shape = this.initializeTetromino(initialString);
-    this.currentOrientation = (currentOrientation + orientationCount) % orientationCount;
     this.orientationCount = orientationCount;
+    this.currentOrientation = (currentOrientation + orientationCount) % orientationCount;
+    this.shape = this.initializeTetromino(initialString);
   }
   initializeTetromino(string) {
     const rotatingShape = RotatingShape.fromString(string);
     this.orientations = [
-      rotatingShape.shape,
+      rotatingShape,
       rotatingShape.rotateRight(),
       rotatingShape.rotateRight().rotateRight(),
       rotatingShape.rotateRight().rotateRight().rotateRight(),
     ].slice(0, this.orientationCount);
-    return rotatingShape.shape;
+    return rotatingShape;
   }
 
   toString() {
+    return this.orientation().toString();
     let shapeString = "";
     for (let i = 0; i < this.shape[0].length; i++) {
       for (let j = 0; j < this.shape[0].length; j++) {
@@ -38,8 +39,12 @@ export class Tetromino {
     instance.currentOrientation = currentOrientation;
     return instance;
   }
+  orientation() {
+    return this.orientations[this.currentOrientation];
+  }
 
   rotateRight() {
+    return new Tetromino(this.string, this.currentOrientation + 1, this.orientationCount);
     const newShape = [];
     for (let i = 0; i < this.shape[0].length; i++) {
       const row = [];
