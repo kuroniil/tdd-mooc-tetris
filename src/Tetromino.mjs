@@ -1,8 +1,10 @@
 export class Tetromino {
-  constructor(string) {
+  constructor(string, currentOrientation, orientations) {
     let initialString = string.replaceAll(" ", "") + "\n";
     this.string = initialString;
     this.shape = this.initializeTetromino(initialString);
+    this.currentOrientation = (currentOrientation + orientations.length) % orientations.length;
+    this.orientations = orientations;
   }
   initializeTetromino(string) {
     const shape = [];
@@ -44,19 +46,15 @@ export class Tetromino {
   }
 
   rotateLeft() {
-    const newShape = [];
-    for (let i = this.shape[0].length - 1; i >= 0; i--) {
-      const row = [];
-      for (let j = 0; j < this.shape.length; j++) row.push(this.shape[j][i]);
-      newShape.push(row);
-    }
-    return Tetromino.fromShape(newShape);
+    return this.rotateRight().rotateRight().rotateRight();
   }
 
   static T_SHAPE = new Tetromino(
     `.T.
        TTT
-       ...`
+       ...`,
+    0,
+    4
   );
 
   static I_SHAPE = new Tetromino(
@@ -64,6 +62,8 @@ export class Tetromino {
      .....
      IIII.
      .....
-     .....`
+     .....`,
+    0,
+    2
   );
 }
