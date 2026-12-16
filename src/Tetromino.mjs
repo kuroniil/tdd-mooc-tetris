@@ -58,4 +58,12 @@ export class Tetromino {
        TTT
        ...`
   );
+
+  static I_SHAPE = new Tetromino(
+    `.....
+     .....
+     IIII.
+     .....
+     .....`
+  );
 }
