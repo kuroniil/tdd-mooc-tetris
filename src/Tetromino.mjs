@@ -22,14 +22,6 @@ export class Tetromino {
 
   toString() {
     return this.orientation().toString();
-    let shapeString = "";
-    for (let i = 0; i < this.shape[0].length; i++) {
-      for (let j = 0; j < this.shape[0].length; j++) {
-        shapeString += this.shape[i][j];
-      }
-      shapeString += "\n";
-    }
-    return shapeString;
   }
 
   static fromShape(shape, currentOrientation, orientationCount) {
