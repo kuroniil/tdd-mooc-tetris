@@ -27,6 +27,12 @@ export class Tetromino {
     return shapeString;
   }
 
+  static fromShape(shape) {
+    const instance = Object.create(Tetromino.prototype);
+    instance.shape = shape.map((row) => [...row]);
+    return instance;
+  }
+
   static T_SHAPE = new Tetromino(
     `.T.
        TTT
