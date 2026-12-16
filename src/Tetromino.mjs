@@ -19,6 +19,14 @@ export class Tetromino {
     2
   );
 
+  static O_SHAPE = new Tetromino(
+    `.OO
+     .OO
+     ...`,
+    0,
+    1
+  );
+
   constructor(string, currentOrientation, orientationCount) {
     let initialString = string.replaceAll(" ", "");
     this.string = initialString;
