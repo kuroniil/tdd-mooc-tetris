@@ -42,7 +42,8 @@ export class Board {
     if (this.falling) throw new Error("already falling");
     const xPos = this.width % 2 === 0 ? this.middle() - 1 : this.middle();
     if (value?.shape) {
-      this.fallingPiece = { value: value, coords: [] };
+      const symbol = value.shape.shape.flat().find((x) => x !== ".");
+      this.fallingPiece = { value: symbol, coords: [] };
       for (let i = 0; i < value.shape.shape.length; i++) {
         for (let j = 0; j < value.shape.shape[0].length; j++) {
           if (value.shape.shape[i][j] !== ".") {
@@ -59,13 +60,15 @@ export class Board {
   }
 
   tick() {
-    this.moveBlockDown();
-    this.updateBoard();
+    if (this.falling) {
+      this.moveBlockDown();
+      this.updateBoard();
+    }
   }
 
   moveBlockDown() {
+    let bottom = Math.min(this.fallingPiece.coords.map((pos) => pos.y)) === 0;
     for (const pos of this.fallingPiece.coords) {
-      let bottom = pos.y === 0;
       if (!bottom) {
         const blocksUnderMap = this.blocks.map((block) => block.coords.map((pos) => pos)).flat();
         for (const block of blocksUnderMap) {
@@ -89,6 +92,7 @@ export class Board {
   updateBoard() {
     for (const pos of this.fallingPiece.coords) {
       this.board[this.height - 1 - (pos.y + 1)][pos.x] = ".";
+      console.log(this.board);
       this.board[this.height - 1 - pos.y][pos.x] = this.fallingPiece.value;
     }
   }
