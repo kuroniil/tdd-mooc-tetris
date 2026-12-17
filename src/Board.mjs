@@ -94,7 +94,12 @@ export class Board {
         this.board[this.height - 1 - pos.y][pos.x + 1] = ".";
       }
       if (!this.fallingPiece.coords.some((existingPos) => existingPos.x === pos.x - 1 && existingPos.y === pos.y)) {
-        this.board[this.height - 1 - pos.y][pos.x - 1] = ".";
+        if (
+          !this.blocks.some((block) =>
+            block.coords.some((blockPos) => blockPos.x === pos.x - 1 && blockPos.y === pos.y)
+          )
+        )
+          this.board[this.height - 1 - pos.y][pos.x - 1] = ".";
       }
       this.board[this.height - 1 - pos.y][pos.x] = this.fallingPiece.value;
     }
