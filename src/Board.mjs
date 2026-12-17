@@ -117,8 +117,10 @@ export class Board {
   }
 
   moveBlockRight() {
-    for (const pos of this.fallingPiece.coords) pos.x += 1;
-    this.updateBoard();
+    if (!this.fallingPiece.coords.some((pos) => pos.x === this.width - 1)) {
+      for (const pos of this.fallingPiece.coords) pos.x += 1;
+      this.updateBoard();
+    }
   }
 
   playerMoveBlockDown() {

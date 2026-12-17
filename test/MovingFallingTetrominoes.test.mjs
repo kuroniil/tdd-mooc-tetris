@@ -67,4 +67,19 @@ describe("Moving falling tetrominoes", () => {
        ..........`
     );
   });
+
+  test("a falling tetromino cannot me moved left beyond the board", () => {
+    board.drop(Tetromino.T_SHAPE);
+    board.tick();
+    board.tick();
+    for (let i = 0; i < 10; i++) board.moveBlockRight();
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       ........T.
+       .......TTT
+       ..........
+       ..........`
+    );
+  });
 });
