@@ -91,7 +91,12 @@ export class Board {
         if (this.height - 1 - (pos.y + 1) >= 0) this.board[this.height - 1 - (pos.y + 1)][pos.x] = ".";
       }
       if (!this.fallingPiece.coords.some((existingPos) => existingPos.x === pos.x + 1 && existingPos.y === pos.y)) {
-        this.board[this.height - 1 - pos.y][pos.x + 1] = ".";
+        if (
+          !this.blocks.some((block) =>
+            block.coords.some((blockPos) => blockPos.x === pos.x + 1 && blockPos.y === pos.y)
+          )
+        )
+          this.board[this.height - 1 - pos.y][pos.x + 1] = ".";
       }
       if (!this.fallingPiece.coords.some((existingPos) => existingPos.x === pos.x - 1 && existingPos.y === pos.y)) {
         if (
