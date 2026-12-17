@@ -13,9 +13,9 @@ export class Board {
 
   initializeBoard() {
     let board = [];
-    for (let x = 0; x < this.width; x++) {
+    for (let x = 0; x < this.height; x++) {
       let row = [];
-      for (let y = 0; y < this.height; y++) {
+      for (let y = 0; y < this.width; y++) {
         row.push(".");
       }
       board.push(row);
@@ -25,8 +25,8 @@ export class Board {
 
   toString() {
     let boardString = "";
-    for (let i = 0; i < this.width; i++) {
-      for (let j = 0; j < this.height; j++) {
+    for (let i = 0; i < this.height; i++) {
+      for (let j = 0; j < this.width; j++) {
         boardString += this.board[i][j];
       }
       boardString += "\n";
