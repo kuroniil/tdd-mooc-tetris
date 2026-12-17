@@ -95,11 +95,20 @@ export class Board {
       if (!this.fallingPiece.coords.some((existingPos) => existingPos.x === pos.x && existingPos.y === pos.y + 1)) {
         this.board[this.height - 1 - (pos.y + 1)][pos.x] = ".";
       }
+      if (!this.fallingPiece.coords.some((existingPos) => existingPos.x === pos.x + 1 && existingPos.y === pos.y)) {
+        this.board[this.height - 1 - pos.y][pos.x + 1] = ".";
+      }
       this.board[this.height - 1 - pos.y][pos.x] = this.fallingPiece.value;
     }
   }
 
   hasFalling() {
     return this.falling;
+  }
+  moveBlockLeft() {
+    for (const pos of this.fallingPiece.coords) {
+      pos.x -= 1;
+    }
+    this.updateBoard();
   }
 }
