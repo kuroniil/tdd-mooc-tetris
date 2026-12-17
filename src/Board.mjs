@@ -83,6 +83,7 @@ export class Board {
           coords: this.fallingPiece.coords,
         });
         this.falling = false;
+        this.fallingPiece = { coords: [] };
       } else {
         pos.y -= 1;
       }
