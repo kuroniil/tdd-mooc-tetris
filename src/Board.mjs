@@ -69,25 +69,19 @@ export class Board {
 
   moveBlockDown() {
     let bottom = Math.min(...this.fallingPiece.coords.map((pos) => pos.y)) === 0;
-    for (const pos of this.fallingPiece.coords) {
-      if (!bottom) {
-        const blocksUnderMap = this.blocks.map((block) => block.coords.map((pos) => pos)).flat();
-        for (const block of blocksUnderMap) {
-          if (pos.x === block.x && pos.y - 1 === block.y) {
-            bottom = true;
-          }
-        }
-      }
-      if (bottom) {
-        this.blocks.push({
-          value: this.fallingPiece.value,
-          coords: this.fallingPiece.coords,
-        });
-        this.falling = false;
-        this.fallingPiece = { coords: [] };
-      } else {
-        pos.y -= 1;
-      }
+    if (!bottom) {
+      bottom = this.fallingPiece.coords.some((pos) =>
+        this.blocks.some((block) =>
+          block.coords.some((existingPos) => existingPos.x === pos.x && existingPos.y == pos.y - 1)
+        )
+      );
+    }
+    if (bottom) {
+      this.fallingPiece?.value && this.updateBlocksList();
+      this.falling = false;
+      this.fallingPiece = { coords: [] };
+    } else {
+      for (const pos of this.fallingPiece.coords) pos.y -= 1;
     }
   }
 
