@@ -160,4 +160,34 @@ describe("Moving falling tetrominoes", () => {
        ........OO`
     );
   });
+
+  test("a falling tetromino cannot be moved downwards through other blocks", () => {
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) {
+      board.moveBlockRight();
+      board.playerMoveBlockDown();
+    }
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       .......... 
+       .......... 
+       ....OO..OO
+       ....OO..OO`
+    );
+    board.drop(Tetromino.T_SHAPE);
+    for (let i = 0; i < 8; i++) board.moveBlockRight();
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       ........T. 
+       .......TTT 
+       ....OO..OO
+       ....OO..OO`
+    );
+  });
 });
