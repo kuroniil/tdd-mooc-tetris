@@ -118,4 +118,9 @@ export class Board {
     for (const pos of this.fallingPiece.coords) pos.x += 1;
     this.updateBoard();
   }
+
+  playerMoveBlockDown() {
+    this.moveBlockDown();
+    this.updateBoard();
+  }
 }
