@@ -42,6 +42,7 @@ export class Board {
     if (this.falling) throw new Error("already falling");
     const xPos = this.width % 2 === 0 ? this.middle() - 1 : this.middle();
     if (value?.shape) {
+      this.fallingPiece?.value && this.updateBlocksList();
       const symbol = value.shape.shape.flat().find((x) => x !== ".");
       this.fallingPiece = { value: symbol, coords: [] };
       for (let i = 0; i < value.shape.shape.length; i++) {
@@ -103,6 +104,13 @@ export class Board {
       }
       this.board[this.height - 1 - pos.y][pos.x] = this.fallingPiece.value;
     }
+  }
+
+  updateBlocksList() {
+    this.blocks.push({
+      value: this.fallingPiece.value,
+      coords: this.fallingPiece.coords,
+    });
   }
 
   hasFalling() {
