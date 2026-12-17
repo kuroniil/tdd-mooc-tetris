@@ -110,7 +110,15 @@ export class Board {
   }
 
   moveBlockLeft() {
-    if (!this.fallingPiece.coords.some((pos) => pos.x === 0)) {
+    if (
+      !this.fallingPiece.coords.some(
+        (pos) =>
+          pos.x === 0 ||
+          this.blocks.some((block) =>
+            block.coords.some((existingPos) => existingPos.x === pos.x - 1 && existingPos.y === pos.y)
+          )
+      )
+    ) {
       for (const pos of this.fallingPiece.coords) pos.x -= 1;
       this.updateBoard();
     }
