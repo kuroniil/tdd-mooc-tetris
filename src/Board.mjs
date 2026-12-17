@@ -40,10 +40,13 @@ export class Board {
 
   drop(value) {
     if (this.falling) throw new Error("already falling");
-    const xPos = this.middle();
-    this.fallingPiece = { value: value, coords: [{ x: xPos, y: this.height - 1 }] };
-    this.board[0][xPos] = value;
-    this.falling = true;
+    const xPos = this.width % 2 === 0 ? this.middle() - 1 : this.middle();
+    if (value?.shape) {
+    } else {
+      this.fallingPiece = { value: value, coords: [{ x: xPos, y: this.height - 1 }] };
+      this.board[0][xPos] = value;
+      this.falling = true;
+    }
   }
 
   tick() {
