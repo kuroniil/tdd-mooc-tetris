@@ -42,11 +42,20 @@ export class Board {
     if (this.falling) throw new Error("already falling");
     const xPos = this.width % 2 === 0 ? this.middle() - 1 : this.middle();
     if (value?.shape) {
+      this.fallingPiece = { value: value, coords: [] };
+      for (let i = 0; i < value.shape.shape.length; i++) {
+        for (let j = 0; j < value.shape.shape[0].length; j++) {
+          if (value.shape.shape[i][j] !== ".") {
+            this.board[i][xPos + j] = value.shape.shape[i][j];
+            this.fallingPiece.coords.push({ x: xPos + j, y: this.height - 1 - i });
+          }
+        }
+      }
     } else {
       this.fallingPiece = { value: value, coords: [{ x: xPos, y: this.height - 1 }] };
       this.board[0][xPos] = value;
-      this.falling = true;
     }
+    this.falling = true;
   }
 
   tick() {
