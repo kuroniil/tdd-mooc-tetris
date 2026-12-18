@@ -152,6 +152,10 @@ export class Board {
       }
   }
 
+  rotateBlockLeft() {
+    
+  }
+
   playerMoveBlockDown() {
     this.moveBlockDown();
     this.updateBoard();

@@ -3,8 +3,8 @@ import { RotatingShape } from "./RotatingShape.mjs";
 export class Tetromino {
   static T_SHAPE = new Tetromino(
     `.T.
-       TTT
-       ...`,
+     TTT
+     ...`,
     0,
     4
   );
