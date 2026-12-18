@@ -46,7 +46,7 @@ export class Board {
     if (value?.shape) {
       this.fallingPiece?.value && this.updateBlocksList();
       const symbol = value.shape.shape.flat().find((x) => x !== ".");
-      this.fallingPiece = { shape: value.shape, value: symbol, coords: [] };
+      this.fallingPiece = { shape: value, value: symbol, coords: [] };
       for (let i = 0; i < value.shape.shape.length; i++) {
         for (let j = 0; j < value.shape.shape[0].length; j++) {
           if (value.shape.shape[i][j] !== ".") {
@@ -170,8 +170,9 @@ export class Board {
     }
     const [xSorted, ySorted] = this.findMiddleOfPiece();
     [middleX, middleY] = [xSorted[premiseRadius], ySorted[premiseRadius]];
-    const rotatedBlock =
+    let rotatedBlock =
       direction === "left" ? this.fallingPiece.shape.rotateLeft() : this.fallingPiece.shape.rotateRight();
+    rotatedBlock = rotatedBlock.orientation();
     this.fallingPiece.shape = rotatedBlock;
     const rotatingPieceCoords = [];
     // check here that the premise only contains the piece to rotate and empty squares
