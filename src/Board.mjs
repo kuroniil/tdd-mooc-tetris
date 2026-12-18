@@ -153,7 +153,12 @@ export class Board {
   }
 
   rotateBlockLeft() {
-    
+    if (this.fallingPiece.value === "T") {
+      const xSorted = this.fallingPiece.coords.map((pos) => pos.x).sort((a, b) => a - b);
+      const ySorted = this.fallingPiece.coords.map((pos) => pos.y).sort((a, b) => a - b);
+      const [middleX, middleY] = [xSorted[1], ySorted[1]];
+      const rotatingPieceCoords = [];
+    }
   }
 
   playerMoveBlockDown() {
