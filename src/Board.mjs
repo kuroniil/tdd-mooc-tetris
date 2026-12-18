@@ -164,10 +164,12 @@ export class Board {
     const [xSorted, ySorted] = this.findMiddleOfPiece();
     let [middleX, middleY] = [];
     let premiseRadius;
-    if (this.fallingPiece.value === "T") {
+    if (this.fallingPiece.value === "T" || this.fallingPiece.value === "O") {
       premiseRadius = 1;
-      [middleX, middleY] = [xSorted[1], ySorted[1]];
+    } else if (this.fallingPiece.value === "I") {
+      premiseRadius = 2;
     }
+    [middleX, middleY] = [xSorted[premiseRadius], ySorted[premiseRadius]];
     const rotatedBlock = this.fallingPiece.shape.rotateLeft();
     this.fallingPiece.shape = rotatedBlock;
     const rotatingPieceCoords = [];

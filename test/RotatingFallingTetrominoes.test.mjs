@@ -22,4 +22,17 @@ describe("Rotating falling tetrominoes", () => {
        ..........`
     );
   });
+
+  test("a falling I-shape tetromino can be rotated left", () => {
+    board.drop(Tetromino.I_SHAPE);
+    board.rotateBlockLeft();
+    expect(board.toString()).to.equalShape(
+      `..........
+       .....I....
+       .....I....
+       .....I....
+       .....I....
+       ..........`
+    );
+  });
 });
