@@ -154,10 +154,15 @@ export class Board {
       }
   }
 
+  findMiddleOfPiece() {
+    const xSorted = this.fallingPiece.coords.map((pos) => pos.x).sort((a, b) => a - b);
+    const ySorted = this.fallingPiece.coords.map((pos) => pos.y).sort((a, b) => a - b);
+    return [xSorted, ySorted];
+  }
+
   rotateBlockLeft() {
+    const [xSorted, ySorted] = this.findMiddleOfPiece();
     if (this.fallingPiece.value === "T") {
-      const xSorted = this.fallingPiece.coords.map((pos) => pos.x).sort((a, b) => a - b);
-      const ySorted = this.fallingPiece.coords.map((pos) => pos.y).sort((a, b) => a - b);
       const [middleX, middleY] = [xSorted[1], ySorted[1]];
       const rotatedBlock = this.fallingPiece.shape.rotateLeft();
       this.fallingPiece.shape = rotatedBlock;
