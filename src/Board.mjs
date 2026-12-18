@@ -162,23 +162,26 @@ export class Board {
 
   rotateBlockLeft() {
     const [xSorted, ySorted] = this.findMiddleOfPiece();
+    let [middleX, middleY] = [];
+    let premiseRadius;
     if (this.fallingPiece.value === "T") {
-      const [middleX, middleY] = [xSorted[1], ySorted[1]];
-      const rotatedBlock = this.fallingPiece.shape.rotateLeft();
-      this.fallingPiece.shape = rotatedBlock;
-      const rotatingPieceCoords = [];
-      // check here that the premise only contains the piece to rotate and empty squares
-      for (let dy = 1; dy >= -1; dy--) {
-        for (let dx = -1; dx <= 1; dx++) {
-          rotatingPieceCoords.push([middleX + dx, middleY + dy]);
-        }
+      premiseRadius = 1;
+      [middleX, middleY] = [xSorted[1], ySorted[1]];
+    }
+    const rotatedBlock = this.fallingPiece.shape.rotateLeft();
+    this.fallingPiece.shape = rotatedBlock;
+    const rotatingPieceCoords = [];
+    // check here that the premise only contains the piece to rotate and empty squares
+    for (let dy = premiseRadius; dy >= -premiseRadius; dy--) {
+      for (let dx = -premiseRadius; dx <= premiseRadius; dx++) {
+        rotatingPieceCoords.push([middleX + dx, middleY + dy]);
       }
-      let index = 0;
-      for (let i = 0; i < rotatedBlock.shape.length; i++) {
-        for (let j = 0; j < rotatedBlock.shape[0].length; j++) {
-          const pos = rotatingPieceCoords[index++];
-          this.board[this.height - 1 - pos[1]][pos[0]] = rotatedBlock.shape[i][j];
-        }
+    }
+    let index = 0;
+    for (let i = 0; i < rotatedBlock.shape.length; i++) {
+      for (let j = 0; j < rotatedBlock.shape[0].length; j++) {
+        const pos = rotatingPieceCoords[index++];
+        this.board[this.height - 1 - pos[1]][pos[0]] = rotatedBlock.shape[i][j];
       }
     }
   }
