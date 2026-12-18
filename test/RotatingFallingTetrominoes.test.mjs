@@ -12,7 +12,7 @@ describe("Rotating falling tetrominoes", () => {
   test("a falling T-shape tetromino can be rotated left", () => {
     board.drop(Tetromino.T_SHAPE);
     board.tick();
-    board.rotateBlockLeft();
+    board.rotateBlock("left");
     expect(board.toString()).to.equalShape(
       `..........
        ....T.....
@@ -25,7 +25,7 @@ describe("Rotating falling tetrominoes", () => {
 
   test("a falling I-shape tetromino can be rotated left", () => {
     board.drop(Tetromino.I_SHAPE);
-    board.rotateBlockLeft();
+    board.rotateBlock("left");
     expect(board.toString()).to.equalShape(
       `..........
        .....I....

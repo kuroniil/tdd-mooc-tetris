@@ -160,8 +160,7 @@ export class Board {
     return [xSorted, ySorted];
   }
 
-  rotateBlockLeft() {
-    const [xSorted, ySorted] = this.findMiddleOfPiece();
+  rotateBlock(direction) {
     let [middleX, middleY] = [];
     let premiseRadius;
     if (this.fallingPiece.value === "T" || this.fallingPiece.value === "O") {
@@ -169,8 +168,10 @@ export class Board {
     } else if (this.fallingPiece.value === "I") {
       premiseRadius = 2;
     }
+    const [xSorted, ySorted] = this.findMiddleOfPiece();
     [middleX, middleY] = [xSorted[premiseRadius], ySorted[premiseRadius]];
-    const rotatedBlock = this.fallingPiece.shape.rotateLeft();
+    const rotatedBlock =
+      direction === "left" ? this.fallingPiece.shape.rotateLeft() : this.fallingPiece.shape.rotateRight();
     this.fallingPiece.shape = rotatedBlock;
     const rotatingPieceCoords = [];
     // check here that the premise only contains the piece to rotate and empty squares
