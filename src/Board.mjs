@@ -1,3 +1,5 @@
+import { Tetromino } from "./Tetromino.mjs";
+
 export class Board {
   width;
   height;
@@ -44,7 +46,7 @@ export class Board {
     if (value?.shape) {
       this.fallingPiece?.value && this.updateBlocksList();
       const symbol = value.shape.shape.flat().find((x) => x !== ".");
-      this.fallingPiece = { value: symbol, coords: [] };
+      this.fallingPiece = { shape: value.shape, value: symbol, coords: [] };
       for (let i = 0; i < value.shape.shape.length; i++) {
         for (let j = 0; j < value.shape.shape[0].length; j++) {
           if (value.shape.shape[i][j] !== ".") {
@@ -157,13 +159,20 @@ export class Board {
       const xSorted = this.fallingPiece.coords.map((pos) => pos.x).sort((a, b) => a - b);
       const ySorted = this.fallingPiece.coords.map((pos) => pos.y).sort((a, b) => a - b);
       const [middleX, middleY] = [xSorted[1], ySorted[1]];
+      const rotatedBlock = this.fallingPiece.shape.rotateLeft();
+      this.fallingPiece.shape = rotatedBlock;
       const rotatingPieceCoords = [];
-      for (let dx = -1; dx <= 1; dx++) {
-        for (let dy = -1; dy <= 1; dy++) {
-          rotatingPieceCoords.push({
-            x: middleX + dx,
-            y: middleY + dy,
-          });
+      // check here that the premise only contains the piece to rotate and empty squares
+      for (let dy = 1; dy >= -1; dy--) {
+        for (let dx = -1; dx <= 1; dx++) {
+          rotatingPieceCoords.push([middleX + dx, middleY + dy]);
+        }
+      }
+      let index = 0;
+      for (let i = 0; i < rotatedBlock.shape.length; i++) {
+        for (let j = 0; j < rotatedBlock.shape[0].length; j++) {
+          const pos = rotatingPieceCoords[index++];
+          this.board[this.height - 1 - pos[1]][pos[0]] = rotatedBlock.shape[i][j];
         }
       }
     }
