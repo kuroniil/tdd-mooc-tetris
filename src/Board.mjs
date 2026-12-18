@@ -158,6 +158,14 @@ export class Board {
       const ySorted = this.fallingPiece.coords.map((pos) => pos.y).sort((a, b) => a - b);
       const [middleX, middleY] = [xSorted[1], ySorted[1]];
       const rotatingPieceCoords = [];
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          rotatingPieceCoords.push({
+            x: middleX + dx,
+            y: middleY + dy,
+          });
+        }
+      }
     }
   }
 
