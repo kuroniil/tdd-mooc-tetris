@@ -174,6 +174,7 @@ export class Board {
       direction === "left" ? this.fallingPiece.shape.rotateLeft() : this.fallingPiece.shape.rotateRight();
     rotatedBlock = rotatedBlock.orientation();
     this.fallingPiece.shape = rotatedBlock;
+    this.fallingPiece.coords = [];
     const rotatingPieceCoords = [];
     // check here that the premise only contains the piece to rotate and empty squares
     for (let dy = premiseRadius; dy >= -premiseRadius; dy--) {
@@ -185,6 +186,7 @@ export class Board {
     for (let i = 0; i < rotatedBlock.shape.length; i++) {
       for (let j = 0; j < rotatedBlock.shape[0].length; j++) {
         const pos = rotatingPieceCoords[index++];
+        if (rotatedBlock.shape[i][j] !== ".") this.fallingPiece.coords.push({ x: pos[0], y: pos[1] });
         this.board[this.height - 1 - pos[1]][pos[0]] = rotatedBlock.shape[i][j];
       }
     }
