@@ -172,8 +172,8 @@ export class Board {
     [middleX, middleY] = [xSorted[premiseRadius], ySorted[premiseRadius]];
     let rotatedBlock =
       direction === "left" ? this.fallingPiece.shape.rotateLeft() : this.fallingPiece.shape.rotateRight();
-    rotatedBlock = rotatedBlock.orientation();
     this.fallingPiece.shape = rotatedBlock;
+    rotatedBlock = rotatedBlock.orientation();
     this.fallingPiece.coords = [];
     const rotatingPieceCoords = [];
     // check here that the premise only contains the piece to rotate and empty squares

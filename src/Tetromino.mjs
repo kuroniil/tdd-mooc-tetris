@@ -59,6 +59,6 @@ export class Tetromino {
   }
 
   rotateLeft() {
-    return this.rotateRight().rotateRight().rotateRight();
+    return new Tetromino(this.string, this.currentOrientation - 1, this.orientationCount);
   }
 }
