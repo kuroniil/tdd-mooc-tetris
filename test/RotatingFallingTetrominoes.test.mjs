@@ -62,4 +62,73 @@ describe("Rotating falling tetrominoes", () => {
        ..........`
     );
   });
+
+  test("a falling T-shape tetromino can't be rotated if there is no room to rotate", () => {
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) {
+      board.moveBlockLeft();
+      board.playerMoveBlockDown();
+    }
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) board.moveBlockLeft();
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) {
+      board.moveBlockRight();
+      board.playerMoveBlockDown();
+    }
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) board.moveBlockRight();
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 2; i++) board.moveBlockRight();
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 2; i++) board.moveBlockRight();
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+
+    board.drop(Tetromino.T_SHAPE);
+    console.log(board.toString());
+    board.rotateBlock("right");
+    console.log(board.toString());
+
+    board.moveBlockLeft();
+    board.moveBlockLeft();
+    board.tick();
+    board.tick();
+    board.tick();
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       OO....OOOO
+       OOT...OOOO
+       OOTTOOOOOO
+       OOT.OOOOOO`
+    );
+    board.rotateBlock("right");
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       OO....OOOO
+       OOT...OOOO
+       OOTTOOOOOO
+       OOT.OOOOOO`
+    );
+    board.rotateBlock("left");
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       OO....OOOO
+       OOT...OOOO
+       OOTTOOOOOO
+       OOT.OOOOOO`
+    );
+  });
 });
