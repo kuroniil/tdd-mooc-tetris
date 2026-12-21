@@ -160,7 +160,10 @@ export class Board {
     return [xSorted, ySorted];
   }
 
-  wallKick() {}
+  wallKick(premiseRadius) {
+    return this.checkPremise(premiseRadius, true);
+  }
+
   checkPremise(premiseRadius, kick = false) {
     const rotatingPieceCoords = [];
     const piece = {
@@ -171,6 +174,7 @@ export class Board {
     const [middleX, middleY] = [xSorted[premiseRadius], ySorted[premiseRadius]];
     for (let dy = premiseRadius; dy >= -premiseRadius; dy--) {
       for (let dx = -premiseRadius; dx <= premiseRadius; dx++) {
+        if (middleX + dx < 0) return this.wallKick(premiseRadius);
         if (
           this.board[this.height - 1 - (middleY + dy)][middleX + dx] !== "." &&
           !this.fallingPiece.coords.some((pos) => pos.x === middleX + dx && pos.y === middleY + dy)
