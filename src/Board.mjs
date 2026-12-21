@@ -154,15 +154,20 @@ export class Board {
       }
   }
 
-  findMiddleOfPiece() {
-    const xSorted = this.fallingPiece.coords.map((pos) => pos.x).sort((a, b) => a - b);
-    const ySorted = this.fallingPiece.coords.map((pos) => pos.y).sort((a, b) => a - b);
+  findMiddleOfPiece(piece) {
+    const xSorted = piece.coords.map((pos) => pos.x).sort((a, b) => a - b);
+    const ySorted = piece.coords.map((pos) => pos.y).sort((a, b) => a - b);
     return [xSorted, ySorted];
   }
 
-  checkPremise(premiseRadius) {
+  wallKick() {}
+  checkPremise(premiseRadius, kick = false) {
     const rotatingPieceCoords = [];
-    const [xSorted, ySorted] = this.findMiddleOfPiece();
+    const piece = {
+      ...this.fallingPiece,
+      coords: kick ? this.fallingPiece.coords.map((pos) => ({ x: pos.x + 1, y: pos.y })) : this.fallingPiece.coords,
+    };
+    const [xSorted, ySorted] = this.findMiddleOfPiece(piece);
     const [middleX, middleY] = [xSorted[premiseRadius], ySorted[premiseRadius]];
     for (let dy = premiseRadius; dy >= -premiseRadius; dy--) {
       for (let dx = -premiseRadius; dx <= premiseRadius; dx++) {
