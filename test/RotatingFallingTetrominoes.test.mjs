@@ -211,5 +211,24 @@ describe("Rotating falling tetrominoes", () => {
        ..........
        ..........`
     );
+    board.rotateBlock("left");
+    for (let i = 0; i < 8; i++) board.moveBlockRight();
+    expect(board.toString()).to.equalShape(
+      `..........
+       .........T
+       ........TT
+       .........T
+       ..........
+       ..........`
+    );
+    board.rotateBlock("right");
+    expect(board.toString()).to.equalShape(
+      `..........
+       ........T.
+       .......TTT
+       ..........
+       ..........
+       ..........`
+    );
   });
 });
