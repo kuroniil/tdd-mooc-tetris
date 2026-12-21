@@ -94,9 +94,7 @@ describe("Rotating falling tetrominoes", () => {
     for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
 
     board.drop(Tetromino.T_SHAPE);
-    console.log(board.toString());
     board.rotateBlock("right");
-    console.log(board.toString());
 
     board.moveBlockLeft();
     board.moveBlockLeft();
