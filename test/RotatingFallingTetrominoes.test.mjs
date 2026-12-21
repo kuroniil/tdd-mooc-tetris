@@ -129,4 +129,63 @@ describe("Rotating falling tetrominoes", () => {
        OOT.OOOOOO`
     );
   });
+
+  test("a falling I-shape tetromino can't be rotated if there is no room to rotate", () => {
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) {
+      board.moveBlockLeft();
+      board.playerMoveBlockDown();
+    }
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) board.moveBlockLeft();
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) {
+      board.moveBlockRight();
+      board.playerMoveBlockDown();
+    }
+    board.drop(Tetromino.O_SHAPE);
+    for (let i = 0; i < 8; i++) board.moveBlockRight();
+    for (let i = 0; i < 8; i++) board.playerMoveBlockDown();
+
+    board.drop(Tetromino.I_SHAPE);
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       OO.IIII.OO
+       OO......OO
+       OO......OO
+       OO......OO`
+    );
+    board.rotateBlock("right");
+    board.moveBlockRight();
+    board.moveBlockRight();
+
+    board.playerMoveBlockDown();
+    board.playerMoveBlockDown();
+    board.playerMoveBlockDown();
+
+    board.drop(Tetromino.I_SHAPE);
+    board.rotateBlock("right");
+
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       OO.IIIIIOO
+       OO.....IOO
+       OO.....IOO
+       OO.....IOO`
+    );
+    board.rotateBlock("left");
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       OO.IIIIIOO
+       OO.....IOO
+       OO.....IOO
+       OO.....IOO`
+    );
+  });
 });
