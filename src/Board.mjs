@@ -170,12 +170,12 @@ export class Board {
       ...this.fallingPiece,
       coords: kick
         ? kickDirection === "right"
-          ? this.fallingPiece.coords.map((pos) => ({ x: pos.x + 1, y: pos.y }))
-          : this.fallingPiece.coords.map((pos) => ({ x: pos.x - 1, y: pos.y }))
+          ? this.fallingPiece.coords.map((pos) => ({ x: pos.x + premiseRadius, y: pos.y }))
+          : this.fallingPiece.coords.map((pos) => ({ x: pos.x - premiseRadius, y: pos.y }))
         : this.fallingPiece.coords,
     };
     const [xSorted, ySorted] = this.findMiddleOfPiece(piece);
-    const [middleX, middleY] = [xSorted[premiseRadius], ySorted[premiseRadius]];
+    const [middleX, middleY] = [xSorted[premiseRadius], ySorted[1]];
     for (let dy = premiseRadius; dy >= -premiseRadius; dy--) {
       for (let dx = -premiseRadius; dx <= premiseRadius; dx++) {
         if (middleX + dx > this.width - 1) return this.wallKick(premiseRadius, "left");
