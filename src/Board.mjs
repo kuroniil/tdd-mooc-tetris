@@ -177,6 +177,14 @@ export class Board {
     for (let dy = premiseRadius; dy >= -premiseRadius; dy--) {
       for (let dx = -premiseRadius; dx <= premiseRadius; dx++) {
         if (!kick) {
+          const kickAwayFromBlock = this.blocks.some((block) =>
+            block.coords.some(
+              (blockPos) =>
+                blockPos.x === middleX + dx &&
+                blockPos.y === middleY + dy &&
+                !this.fallingPiece.coords.some((pos) => pos.x === blockPos.x && pos.y === blockPos.y)
+            )
+          );
           if (middleX + dx > this.width - 1) return this.wallKick(premiseRadius, "left");
           if (middleX + dx < 0) return this.wallKick(premiseRadius, "right");
         }
