@@ -187,6 +187,13 @@ export class Board {
           );
           if (middleX + dx > this.width - 1) return this.wallKick(premiseRadius, "left");
           if (middleX + dx < 0) return this.wallKick(premiseRadius, "right");
+          if (kickAwayFromBlock) {
+            const leftKick = this.wallKick(premiseRadius, "left");
+            if (leftKick.length !== 0) return leftKick;
+            const rightKick = this.wallKick(premiseRadius, "right");
+            if (rightKick.length !== 0) return rightKick;
+            return [];
+          }
         }
 
         if (
