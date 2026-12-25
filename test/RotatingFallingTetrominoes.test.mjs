@@ -314,4 +314,44 @@ describe("Rotating falling tetrominoes", () => {
        .........I`
     );
   });
+
+  test("a falling I-shape tetromino will wall kick to right against other pieces", () => {
+    board.drop(Tetromino.I_SHAPE);
+    board.rotateBlock("right");
+    for (let i = 0; i < 5; i++) board.moveBlockLeft();
+    for (let i = 0; i < 5; i++) board.playerMoveBlockDown();
+    board.drop(Tetromino.I_SHAPE);
+    board.rotateBlock("right");
+    for (let i = 0; i < 4; i++) board.moveBlockLeft();
+    board.tick();
+    board.rotateBlock("left");
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       I.........
+       IIIII.....
+       I.........
+       I.........`
+    );
+  });
+
+  test("a falling I-shape tetromino will wall kick to left against other pieces", () => {
+    board.drop(Tetromino.I_SHAPE);
+    board.rotateBlock("left");
+    for (let i = 0; i < 5; i++) board.moveBlockRight();
+    for (let i = 0; i < 5; i++) board.playerMoveBlockDown();
+    board.drop(Tetromino.I_SHAPE);
+    board.rotateBlock("left");
+    for (let i = 0; i < 4; i++) board.moveBlockRight();
+    board.tick();
+    board.rotateBlock("right");
+    expect(board.toString()).to.equalShape(
+      `..........
+       ..........
+       .........I
+       ....IIII.I
+       .........I
+       .........I`
+    );
+  });
 });
